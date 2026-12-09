@@ -38,7 +38,7 @@ export function useOrdersSocket() {
         prev.some((o) => o.id === newOrder.id) ? prev : [...prev, newOrder],
       );
     }
-      const onOrderUpdated = (updatedOrder: Order) => {
+      const onOrderStatusUpdated = (updatedOrder: Order) => {
         setOrders((prev) =>
           prev.map((o) => (o.id === updatedOrder.id ? updatedOrder : o)),
         );
@@ -52,7 +52,7 @@ export function useOrdersSocket() {
         socket.on("disconnect", onDisconnect);
         socket.on("initialOrders", onInitialOrders);
         socket.on("orderCreated", onOrderCreated);
-        socket.on("orderUpdated", onOrderUpdated);
+        socket.on("orderStatusUpdated", onOrderStatusUpdated);
         socket.on("orderError", onOrderError);
 
         return () => {
@@ -60,7 +60,7 @@ export function useOrdersSocket() {
             socket.off("disconnect", onDisconnect);
             socket.off("initialOrders", onInitialOrders);
             socket.off("orderCreated", onOrderCreated);
-            socket.off("orderUpdated", onOrderUpdated);
+            socket.off("orderStatusUpdated", onOrderStatusUpdated);
             socket.off("orderError", onOrderError);
         };
     }, [loadOrders]);
@@ -71,7 +71,10 @@ export function useOrdersSocket() {
 
     const updateOrderStatus = async (orderId: string, status: string) => {
         setError(null);
-        await ordersApi.updateOrderStatus(orderId, status);
+        const updated = await ordersApi.updateOrderStatus(orderId, status);
+        setOrders((prev) =>
+            prev.map((o) => (o.id === updated.id ? updated : o)),
+        );
     }
 
     return { orders, connected, error, setError, loading, createOrder, updateOrderStatus };

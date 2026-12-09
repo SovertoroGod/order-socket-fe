@@ -18,13 +18,13 @@ export const ordersApi = {
     return response.json();
   },
 
-  async createOrder(items: string): Promise<Order> {
+  async createOrder(item: string): Promise<Order> {
     const response = await fetch(`${APP_URL}/orders`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ items }),
+      body: JSON.stringify({ item }),
     });
     if (!response.ok) {
       throw new Error("Failed to create order");

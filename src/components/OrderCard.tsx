@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { Order, OrderStatus } from "../types/orders.types";
 
 interface OrderCardProp {

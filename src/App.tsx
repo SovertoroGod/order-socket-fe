@@ -1,4 +1,3 @@
-import React from "react";
 import { useOrdersSocket } from "./hooks/useOrdersSocket";
 import OrderCard from "./components/OrderCard";
 import OrderForm from "./components/OrderForm";
