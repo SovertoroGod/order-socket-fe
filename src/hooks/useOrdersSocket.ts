@@ -47,7 +47,7 @@ export function useOrdersSocket() {
       const onOrderError = (errorMessage: string) => {
         setError(errorMessage);
       };
-
+//testing
       socket.on("connect", onConnect);
         socket.on("disconnect", onDisconnect);
         socket.on("initialOrders", onInitialOrders);
